@@ -1,0 +1,23 @@
+{
+  "name": "eziso_app",
+  "version": "1.0.0",
+  "description": "A comprehensive web-based platform for managing ISO 9001:2015 Quality Management Systems.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "npx playwright test",
+    "test:report": "npx playwright show-report",
+    "test:auth": "npx playwright test 01-auth",
+    "test:smoke": "npx playwright test 14-section-pages",
+    "test:headed": "npx playwright test --headed"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.59.0"
+  }
+}
