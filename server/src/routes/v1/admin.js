@@ -15,7 +15,10 @@ const adminOnly = [authenticate, authorize('admin')];
 // List all users in the company
 router.get('/users', adminOnly, userManagementController.listUsers.bind(userManagementController));
 
-// Invite a new user
+// Create a new user with a pre-set password (no email required — use until SES is live)
+router.post('/users', adminOnly, userManagementController.createUser.bind(userManagementController));
+
+// Invite a new user via email (requires SES)
 router.post('/users/invite', adminOnly, userManagementController.inviteUser.bind(userManagementController));
 
 // Update a user's name / role

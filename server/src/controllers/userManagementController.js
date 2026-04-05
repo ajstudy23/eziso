@@ -28,6 +28,16 @@ class UserManagementController {
     }
   }
 
+  async createUser(req, res, next) {
+    try {
+      const { companyId } = req.user;
+      const user = await userManagementService.createUserWithPassword(companyId, req.body);
+      return ApiResponse.success(res, user, 201);
+    } catch (error) {
+      next(error);
+    }
+  }
+
   async updateUser(req, res, next) {
     try {
       const { companyId, userId: requestingUserId } = req.user;

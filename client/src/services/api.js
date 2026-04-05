@@ -226,6 +226,7 @@ export const getUsers = () => api.get('/v1/people/users');
 
 // ─── User Management (admin) ───────────────────────────────────────────
 export const adminListUsers = () => api.get('/v1/admin/users');
+export const adminCreateUser = (data) => api.post('/v1/admin/users', data);
 export const adminInviteUser = (data) => api.post('/v1/admin/users/invite', data);
 export const adminUpdateUser = (id, data) => api.patch(`/v1/admin/users/${id}`, data);
 export const adminDeactivateUser = (id) => api.post(`/v1/admin/users/${id}/deactivate`);

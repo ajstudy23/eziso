@@ -6,6 +6,10 @@ import LandingPage from './pages/LandingPage';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import ForgotPassword from './pages/ForgotPassword';
+import AcceptInvite from './pages/AcceptInvite';
+import ResetPassword from './pages/ResetPassword';
+import Profile from './pages/Profile';
+import UserManagement from './pages/admin/UserManagement';
 import Dashboard from './pages/Dashboard';
 import Layout from './layouts/Layout';
 
@@ -131,6 +135,8 @@ function App() {
             }
           />
           <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/accept-invite" element={<AcceptInvite />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
 
           {/* Dashboard */}
           <Route path="/dashboard" element={<PrivateRoute><Dashboard /></PrivateRoute>} />
@@ -202,6 +208,10 @@ function App() {
           <Route path="/section-10/actions" element={<PrivateRoute><Actions /></PrivateRoute>} />
           <Route path="/section-10/trends" element={<PrivateRoute><Section10Trends /></PrivateRoute>} />
           <Route path="/section-10/documents" element={<PrivateRoute><Section10Documents /></PrivateRoute>} />
+
+          {/* Profile & Admin */}
+          <Route path="/profile" element={<PrivateRoute><Profile /></PrivateRoute>} />
+          <Route path="/admin/users" element={<PrivateRoute><UserManagement /></PrivateRoute>} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

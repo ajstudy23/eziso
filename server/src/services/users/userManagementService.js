@@ -63,6 +63,42 @@ class UserManagementService {
     return this._safeUser(user);
   }
 
+  // ─── Admin: Create a user with a pre-set password (no email required) ─
+  // Used when SES is not yet configured. Switch to inviteUser once SES is live.
+
+  async createUserWithPassword(companyId, { email, firstName, lastName, role, password }) {
+    const sanitizedEmail = email?.toLowerCase().trim() || '';
+    const sanitizedFirst = stripHTML(firstName?.trim() || '');
+    const sanitizedLast = stripHTML(lastName?.trim() || '');
+
+    if (!sanitizedEmail) throw new ValidationError('Email is required');
+    if (!sanitizedFirst) throw new ValidationError('First name is required');
+    if (!sanitizedLast) throw new ValidationError('Last name is required');
+    if (!VALID_ROLES.includes(role)) throw new ValidationError(`Role must be one of: ${VALID_ROLES.join(', ')}`);
+    this._validatePasswordStrength(password);
+
+    const existing = await userRepository.findByEmail(sanitizedEmail);
+    if (existing) throw new ConflictError('Email already registered');
+
+    const password_hash = await bcrypt.hash(password, 12);
+
+    const user = await userRepository.createUser({
+      company_id: companyId,
+      email: sanitizedEmail,
+      password_hash,
+      first_name: sanitizedFirst,
+      last_name: sanitizedLast,
+      role,
+      is_active: true,
+      email_verified: false,
+      failed_login_attempts: 0,
+      last_login: null,
+    });
+
+    logger.info({ userId: user.id, companyId, email: sanitizedEmail, role }, 'User created with password by admin');
+    return this._safeUser(user);
+  }
+
   // ─── Admin: Update a user (name / role) ──────────────────────────────
 
   async updateUser(userId, companyId, requestingUserId, { firstName, lastName, role }) {
