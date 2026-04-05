@@ -37,6 +37,24 @@ const SPECIAL_KEYS = {
 // Tables that need additional GSIs beyond the standard CompanyIndex.
 // Key = table name, value = array of extra GSI definitions (AttributeDefinitions included separately).
 const EXTRA_GSIS = {
+  tokens: {
+    attributeDefs: [
+      { AttributeName: 'user_id', AttributeType: 'S' },
+      { AttributeName: 'type', AttributeType: 'S' },
+    ],
+    indexes: [
+      {
+        IndexName: 'UserIndex',
+        KeySchema: [{ AttributeName: 'user_id', KeyType: 'HASH' }],
+        Projection: { ProjectionType: 'ALL' },
+      },
+      {
+        IndexName: 'TypeIndex',
+        KeySchema: [{ AttributeName: 'type', KeyType: 'HASH' }],
+        Projection: { ProjectionType: 'ALL' },
+      },
+    ],
+  },
   'audit-findings': {
     attributeDefs: [{ AttributeName: 'audit_id', AttributeType: 'S' }],
     indexes: [
@@ -59,8 +77,9 @@ const EXTRA_GSIS = {
   },
 };
 
-// All 45 tables used by EZISO
+// All 46 tables used by EZISO
 const TABLE_NAMES = [
+  'tokens',
   'actions',
   'audit-findings',
   'companies',

@@ -618,8 +618,8 @@ function NonConformances() {
                           {nc.severity || '-'}
                         </span>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{nc.detected_by || nc.detected_by_name}</td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{nc.detection_date || nc.detected_date}</td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{nc.detected_by_name}</td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{nc.detected_date}</td>
                       <td className="px-6 py-4 whitespace-nowrap">
                         <span className={`badge ${getStatusBadgeColor(nc.status)}`}>{STATUS_LABELS[nc.status] || nc.status}</span>
                       </td>

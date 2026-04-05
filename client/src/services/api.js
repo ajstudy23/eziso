@@ -221,7 +221,26 @@ export const getObjectiveReadings = (objectiveId) => api.get(`/v1/risk/objective
 export const createObjectiveReading = (objectiveId, data) => api.post(`/v1/risk/objectives/${objectiveId}/readings`, data);
 export const deleteObjectiveReading = (objectiveId, readingId) => api.delete(`/v1/risk/objectives/${objectiveId}/readings/${readingId}`);
 
-// Users
+// Users (people/staff lookup)
 export const getUsers = () => api.get('/v1/people/users');
+
+// ─── User Management (admin) ───────────────────────────────────────────
+export const adminListUsers = () => api.get('/v1/admin/users');
+export const adminInviteUser = (data) => api.post('/v1/admin/users/invite', data);
+export const adminUpdateUser = (id, data) => api.patch(`/v1/admin/users/${id}`, data);
+export const adminDeactivateUser = (id) => api.post(`/v1/admin/users/${id}/deactivate`);
+export const adminActivateUser = (id) => api.post(`/v1/admin/users/${id}/activate`);
+export const adminSendResetEmail = (id) => api.post(`/v1/admin/users/${id}/reset-password`);
+
+// ─── Auth: profile + password ─────────────────────────────────────────
+export const getProfile = () => api.get('/v1/auth/profile');
+export const updateProfile = (data) => api.patch('/v1/auth/profile', data);
+export const changePassword = (data) => api.patch('/v1/auth/change-password', data);
+
+// ─── Auth: public flows ───────────────────────────────────────────────
+export const forgotPassword = (email) => api.post('/v1/auth/forgot-password', { email });
+export const resetPassword = (token, password) => api.post('/v1/auth/reset-password', { token, password });
+export const acceptInvite = (token, password) => api.post('/v1/auth/accept-invite', { token, password });
+export const validateToken = (token, type) => api.get('/v1/auth/validate-token', { params: { token, type } });
 
 export default api;

@@ -3,6 +3,7 @@ const router = express.Router();
 
 // Import route modules
 const authRoutes = require('./auth');
+const adminRoutes = require('./admin');
 const companyRoutes = require('./company');
 const dashboardRoutes = require('./dashboard');
 const planningRoutes = require('./planning');
@@ -21,6 +22,7 @@ const supportRoutes = require('./support');
  */
 
 router.use('/auth', authRoutes);
+router.use('/admin', adminRoutes);
 router.use('/company', companyRoutes);
 router.use('/dashboard', dashboardRoutes);
 router.use('/planning', planningRoutes);

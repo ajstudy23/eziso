@@ -21,6 +21,8 @@ import {
   ChevronRightIcon,
   ChevronDoubleLeftIcon,
   ChevronDoubleRightIcon,
+  UsersIcon,
+  UserCircleIcon,
 } from '@heroicons/react/24/outline';
 
 const NAV_SECTIONS = [
@@ -131,7 +133,7 @@ function NavTooltip({ label, children }) {
   );
 }
 
-function SidebarContent({ user, logout, onNavClick, collapsed, onToggleCollapse }) {
+function SidebarContent({ user, logout, onNavClick, collapsed, onToggleCollapse, navigate }) {
   const location = useLocation();
 
   const [expanded, setExpanded] = useState(
@@ -209,6 +211,43 @@ function SidebarContent({ user, logout, onNavClick, collapsed, onToggleCollapse 
           </div>
         )}
         {collapsed && <div className="my-3 border-t border-gray-100" />}
+
+        {/* Admin section — visible only to admins */}
+        {user?.role === 'admin' && (
+          <>
+            {!collapsed && (
+              <div className="pt-4 pb-1 px-3">
+                <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Admin</span>
+              </div>
+            )}
+            {collapsed && <div className="my-3 border-t border-gray-100" />}
+
+            {collapsed ? (
+              <NavTooltip label="User Management">
+                <Link
+                  to="/admin/users"
+                  onClick={onNavClick}
+                  className={`flex items-center justify-center w-10 h-10 mx-auto rounded-lg transition-colors duration-100 ${
+                    location.pathname.startsWith('/admin') ? 'bg-primary-100 text-primary-700' : 'text-gray-500 hover:text-gray-800 hover:bg-gray-200'
+                  }`}
+                >
+                  <UsersIcon className="w-5 h-5" />
+                </Link>
+              </NavTooltip>
+            ) : (
+              <Link
+                to="/admin/users"
+                onClick={onNavClick}
+                className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-100 ${
+                  location.pathname.startsWith('/admin') ? 'bg-primary-100 text-primary-700' : 'text-gray-700 hover:text-gray-900 hover:bg-gray-200'
+                }`}
+              >
+                <UsersIcon className="w-[18px] h-[18px] flex-shrink-0 text-gray-500" />
+                <span>User Management</span>
+              </Link>
+            )}
+          </>
+        )}
 
         {NAV_SECTIONS.map((section) => {
           const Icon = section.icon;
@@ -328,22 +367,43 @@ function SidebarContent({ user, logout, onNavClick, collapsed, onToggleCollapse 
           </>
         )}
         {collapsed ? (
-          <NavTooltip label="Sign out">
+          <>
+            <NavTooltip label="My Profile">
+              <Link
+                to="/profile"
+                onClick={onNavClick}
+                className="flex items-center justify-center w-10 h-10 mx-auto rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors mb-1"
+              >
+                <UserCircleIcon className="w-4 h-4" />
+              </Link>
+            </NavTooltip>
+            <NavTooltip label="Sign out">
+              <button
+                onClick={logout}
+                className="flex items-center justify-center w-10 h-10 mx-auto rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 transition-colors"
+              >
+                <ArrowRightOnRectangleIcon className="w-4 h-4" />
+              </button>
+            </NavTooltip>
+          </>
+        ) : (
+          <div className="space-y-0.5">
+            <Link
+              to="/profile"
+              onClick={onNavClick}
+              className="flex items-center gap-2 w-full px-3 py-2 text-xs text-gray-600 rounded-lg hover:bg-gray-200 hover:text-gray-900 transition-colors"
+            >
+              <UserCircleIcon className="w-4 h-4" />
+              My Profile
+            </Link>
             <button
               onClick={logout}
-              className="flex items-center justify-center w-10 h-10 mx-auto rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 transition-colors"
+              className="flex items-center gap-2 w-full px-3 py-2 text-xs text-gray-600 rounded-lg hover:bg-gray-200 hover:text-gray-900 transition-colors"
             >
               <ArrowRightOnRectangleIcon className="w-4 h-4" />
+              Sign out
             </button>
-          </NavTooltip>
-        ) : (
-          <button
-            onClick={logout}
-            className="flex items-center gap-2 w-full px-3 py-2 text-xs text-gray-600 rounded-lg hover:bg-gray-200 hover:text-gray-900 transition-colors"
-          >
-            <ArrowRightOnRectangleIcon className="w-4 h-4" />
-            Sign out
-          </button>
+          </div>
         )}
       </div>
     </div>
